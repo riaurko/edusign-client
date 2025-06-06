@@ -1,3 +1,5 @@
+import { Link } from "react-router";
+
 const SignUpCard = () => {
 	return (
 		<div className="max-w-xl mx-auto p-8 bg-primary-background-light dark:bg-primary-background-dark rounded-4xl shadow-lg shadow-dark/10 hover:shadow-dark/15 transition-shadow duration-100">
@@ -52,6 +54,16 @@ const SignUpCard = () => {
 					</button>
 				</div>
 			</form>
+			<p className="font-medium text-center mt-6">
+				Already a student here?{" "}
+				<Link
+					to="/signin"
+					className="text-primary font-semibold hover:underline hover:underline-offset-2"
+				>
+					Sign In
+				</Link>
+				.
+			</p>
 		</div>
 	);
 };
