@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import useAuthContext from "../../hooks/useAuthContext";
+import toast from "react-hot-toast";
 
 const SignUpCard = () => {
 	const { signUpUser } = useAuthContext();
@@ -10,14 +11,14 @@ const SignUpCard = () => {
 		const data = Object.fromEntries(formData.entries());
 		signUpUser(data.email, data.password)
 		.then((userCredentials) => {
-			console.log("Created your account successfully!");
+			toast.success("Created your account successfully!");
 		})
 		.catch((error) => {
-			console.log(error.message);
+			toast.error(error.message);
 		});
 	};
 	return (
-		<div className="max-w-xl mx-auto p-8 bg-primary-background-light dark:bg-primary-background-dark rounded-4xl shadow-lg shadow-dark/10 hover:shadow-dark/15 transition-shadow duration-100">
+		<div className="max-w-xl mx-auto p-8 bg-primary-background-light dark:bg-[#20202a] rounded-4xl shadow-lg shadow-dark/10 hover:shadow-dark/15 transition-shadow duration-100">
 			{/* Heading */}
 			<h2 className="text-4xl font-bold text-center text-primary dark:text-primary-light mb-8">
 				Sign Up
@@ -32,7 +33,7 @@ const SignUpCard = () => {
 					<input
 						type="text"
 						name="firstName"
-						className="bg-blue-50 p-2 border border-blue-300 focus:outline-none focus:border-primary-light dark:focus:border-primary-dark rounded-lg placeholder:text-neutral-400"
+						className="bg-blue-50 dark:bg-[#19191f] p-2 border border-blue-300 dark:border-blue-800 focus:outline-none focus:border-primary-light dark:focus:border-primary-dark rounded-lg placeholder:text-neutral-400"
 						placeholder="Steve"
 						required
 					/>
@@ -42,7 +43,7 @@ const SignUpCard = () => {
 					<input
 						type="text"
 						name="lastName"
-						className="bg-blue-50 p-2 border border-blue-300 focus:outline-none focus:border-primary-light dark:focus:border-primary-dark rounded-lg placeholder:text-neutral-400"
+						className="bg-blue-50 dark:bg-[#19191f] p-2 border border-blue-300 dark:border-blue-800 focus:outline-none focus:border-primary-light dark:focus:border-primary-dark rounded-lg placeholder:text-neutral-400"
 						placeholder="Potter"
 					/>
 				</label>
@@ -51,7 +52,7 @@ const SignUpCard = () => {
 					<input
 						type="email"
 						name="email"
-						className="bg-blue-50 p-2 border border-blue-300 focus:outline-none focus:border-primary-light dark:focus:border-primary-dark rounded-lg placeholder:text-neutral-400"
+						className="bg-blue-50 dark:bg-[#19191f] p-2 border border-blue-300 dark:border-blue-800 focus:outline-none focus:border-primary-light dark:focus:border-primary-dark rounded-lg placeholder:text-neutral-400"
 						placeholder="steve.potter@example.com"
 						required
 					/>
@@ -59,9 +60,9 @@ const SignUpCard = () => {
 				<label className="flex flex-col gap-y-1 text-lg">
 					<span className="font-medium">Password</span>
 					<input
-						type="text"
+						type="password"
 						name="password"
-						className="bg-blue-50 p-2 border border-blue-300 focus:outline-none focus:border-primary-light dark:focus:border-primary-dark rounded-lg placeholder:text-neutral-400"
+						className="bg-blue-50 dark:bg-[#19191f] p-2 border border-blue-300 dark:border-blue-800 focus:outline-none focus:border-primary-light dark:focus:border-primary-dark rounded-lg placeholder:text-neutral-400"
 						placeholder="********"
 						required
 					/>
