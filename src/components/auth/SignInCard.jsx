@@ -1,6 +1,28 @@
 import { Link } from "react-router";
+import useAuthContext from "../../hooks/useAuthContext";
+import toast from "react-hot-toast";
 
 const SignInCard = () => {
+	const { signInUser } = useAuthContext();
+	// Handle SignIn operation
+	const handleSignIn = (event) => {
+		// Prevent website from reloading
+		event.preventDefault();
+		// Get submitted data
+		const form = event.target;
+		const formData = new FormData(form);
+		const data = Object.fromEntries(formData.entries());
+		// Sign in the user
+		signInUser(data.email, data.password)
+		// Upon success
+		.then((userCredentials) => {
+			toast.success("Signed in to your account successfully!");
+		})
+		// Upon error
+		.catch((error) => {
+			toast.error(error.message);
+		});
+	};
 	return (
 		<div className="max-w-xl mx-auto p-8 bg-primary-background-light dark:bg-[#20202a] rounded-4xl shadow-lg shadow-dark/10 hover:shadow-dark/15 transition-shadow duration-100">
 			{/* Heading */}
@@ -8,7 +30,10 @@ const SignInCard = () => {
 				Sign In
 			</h2>
 			{/* Form */}
-			<form className="max-w-5/6 mx-auto space-y-2">
+			<form
+				className="max-w-5/6 mx-auto space-y-2"
+				onSubmit={handleSignIn}
+			>
 				<label className="flex flex-col gap-y-1 text-lg">
 					<span className="font-medium">Email</span>
 					<input

@@ -4,15 +4,21 @@ import toast from "react-hot-toast";
 
 const SignUpCard = () => {
 	const { signUpUser } = useAuthContext();
+	// Handle SignUp operation
 	const handleSignUp = (event) => {
+		// Prevent website from reloading
 		event.preventDefault();
+		// Get submitted data
 		const form = event.target;
 		const formData = new FormData(form);
 		const data = Object.fromEntries(formData.entries());
+		// Sign up the user
 		signUpUser(data.email, data.password)
+		// Upon success
 		.then((userCredentials) => {
 			toast.success("Created your account successfully!");
 		})
+		// Upon error
 		.catch((error) => {
 			toast.error(error.message);
 		});
