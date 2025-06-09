@@ -1,6 +1,8 @@
 import {
 	createUserWithEmailAndPassword,
+	GoogleAuthProvider,
 	signInWithEmailAndPassword,
+	signInWithPopup,
 	updateProfile,
 } from "firebase/auth";
 import { auth } from "../../config/firebase.config";
@@ -16,7 +18,11 @@ const useAuth = () => {
 		const newProfile = { displayName, photoURL };
 		return updateProfile(auth.currentUser, newProfile);
 	};
-	return { signUpUser, signInUser, updateUserProfile };
+	const signInUserWithGoogle = () => {
+		const provider = new GoogleAuthProvider();
+		return signInWithPopup(auth, provider);
+	};
+	return { signUpUser, signInUser, signInUserWithGoogle, updateUserProfile };
 };
 
 export default useAuth;

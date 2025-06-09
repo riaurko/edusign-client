@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import useAuthContext from "../../hooks/useAuthContext";
 import toast from "react-hot-toast";
+import GoogleSignIn from "./GoogleSignIn";
 
 const SignUpCard = () => {
 	const { signUpUser } = useAuthContext();
@@ -82,6 +83,13 @@ const SignUpCard = () => {
 					</button>
 				</div>
 			</form>
+			<div className="relative my-8 max-w-5/6 mx-auto">
+				<div className="border border-[#c4c4c4] dark:border-neutral-600 border-dashed" />
+				<span className="absolute -top-3 left-1/2 -translate-x-1/2 font-medium px-2 bg-primary-background-light dark:bg-[#20202a] text-neutral-500">
+					OR
+				</span>
+			</div>
+			<GoogleSignIn />
 			<p className="font-medium text-center mt-6">
 				Already a student here?{" "}
 				<Link
