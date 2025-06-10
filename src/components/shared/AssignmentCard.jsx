@@ -2,7 +2,7 @@ import { FaCalendar, FaEye, FaPenToSquare, FaStar, FaTrashCan } from "react-icon
 import { NavLink } from "react-router";
 
 const AssignmentCard = ({ children: assignment }) => {
-	const { thumbnail, title, description, total_marks, due_date } = assignment;
+	const { id, thumbnail, title, description, total_marks, due_date } = assignment;
 	return (
 		<div className="bg-primary-background-light dark:bg-[#20202a] border border-neutral-300 dark:border-neutral-700 rounded-3xl grid grid-cols-6 items-center gap-8">
 			{/* Thumbnail Image */}
