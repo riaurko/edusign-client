@@ -2,6 +2,9 @@ import { useState } from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { FaCalendar } from "react-icons/fa6";
+import { useNavigate } from "react-router";
+import api from "../../services/apiClient";
+import toast from "react-hot-toast";
 
 const CreateAssignmentForm = () => {
 	// Initial Date for custom Date-picker
@@ -12,8 +15,10 @@ const CreateAssignmentForm = () => {
 		"-",
 		"/",
 	);
+	// Navigation function
+	const navigate = useNavigate();
 	const handleCreate = (e) => {
-		// Prevent site reload on submissiom
+		// Prevent site reload
 		e.preventDefault();
 		// Get submitted data
 		const form = e.target;
@@ -22,7 +27,20 @@ const CreateAssignmentForm = () => {
 		// Process data
 		data.total_marks = Number(data.total_marks);
 		data.posted_date = currentDate;
-	};  
+		// Send data to server/database
+		api.post("/assignments", data)
+			.then((res) => {
+				const isInserted = res.data.insertedId;
+				// Successful insertion confirmation
+				if (isInserted) {
+					toast.success("Assignment published successfully!");
+					navigate("/assignments");
+				} else {
+					toast.error("Something went wrong! Please try again.");
+				}
+			})
+			.catch((error) => toast.error(error));
+	};
 	return (
 		<div className="w-1/2">
 			<h3 className="text-3xl font-bold text-primary-dark dark:text-primary-light mb-4">
