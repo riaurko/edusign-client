@@ -1,4 +1,4 @@
-import { FaFileCirclePlus, FaFolderOpen, FaPencil, FaTrashCan } from "react-icons/fa6";
+import { FaChartColumn, FaFileCircleCheck, FaFileCirclePlus, FaFolderOpen, FaPenToSquare, FaPeopleGroup, FaTrashCan, FaUpload } from "react-icons/fa6";
 import FeatureCard from "../shared/FeatureCard";
 
 const Features = () => {
@@ -16,7 +16,7 @@ const Features = () => {
 				"View all active assignments with title, instructions, dates, and other details.",
 		},
 		{
-			Icon: FaPencil,
+			Icon: FaPenToSquare,
 			title: "Update Your Assignments",
 			description:
 				"Update any published assignment to match updated requirements easily.",
