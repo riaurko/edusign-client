@@ -16,7 +16,7 @@ const ViewAssignments = () => {
 				{/* Heading Text */}
 				<h2 className="text-4xl font-bold text-center text-primary">All Assignments</h2>
 				{/* Assignments List */}
-				<div className="flex flex-col gap-y-4">
+				<div className="flex flex-col gap-y-6">
 					{assignments?.map((assignment) => (
 						<AssignmentCard key={assignment._id}>{assignment}</AssignmentCard>
 					))}
