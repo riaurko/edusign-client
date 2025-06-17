@@ -1,4 +1,13 @@
-import { FaFacebookF, FaGithubAlt, FaLinkedinIn, FaLocationDot, FaMessage, FaPhone, FaXTwitter, FaYoutube } from "react-icons/fa6";
+import {
+	FaFacebookF,
+	FaGithubAlt,
+	FaLinkedinIn,
+	FaLocationDot,
+	FaMessage,
+	FaPhone,
+	FaXTwitter,
+	FaYoutube,
+} from "react-icons/fa6";
 import Logo from "../assets/logo.png";
 import { Link } from "react-router";
 
@@ -26,7 +35,9 @@ const Footer = () => {
 						/>
 						<h4 className="text-2xl font-bold">EduSign</h4>
 					</div>
-					<p className="font-medium">The Smarter Way to Solve and Learn Together</p>
+					<p className="font-medium">
+						The Smarter Way to Solve and Learn Together
+					</p>
 				</div>
 				{/* Contact Info */}
 				<div className="space-y-2">
@@ -90,14 +101,6 @@ const Footer = () => {
 							<Link to="/assignments">Assignments</Link>
 						</li>
 						<li className="pl-2 border-l-2 border-l-transparent hover:border-l-primary">
-							<Link
-								to="/how-to"
-								target="_blank"
-							>
-								Usage Guide
-							</Link>
-						</li>
-						<li className="pl-2 border-l-2 border-l-transparent hover:border-l-primary">
 							<a
 								href="https://github.com/sponsors/riaurko"
 								target="_blank"
@@ -157,7 +160,7 @@ const Footer = () => {
 							<FaFacebookF size={20} />
 						</a>
 					</div>
-					</div>
+				</div>
 			</div>
 			{/* Copyright text */}
 			<div className="py-2 text-lg text-center font-medium bg-primary-light text-light dark:bg-primary-dark">

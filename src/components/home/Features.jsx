@@ -64,7 +64,7 @@ const Features = () => {
 	];
 	return (
 		<motion.section
-			className="max-w-8xl mx-auto mt-24 space-y-10"
+			className="md:max-w-2xl lg:max-w-5xl 2xl:max-w-8xl mx-auto mt-36 space-y-10"
 			initial={{
 				scale: 0.4,
 				opacity: 0,
