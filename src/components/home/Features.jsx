@@ -1,5 +1,15 @@
-import { FaChartColumn, FaFileCircleCheck, FaFileCirclePlus, FaFolderOpen, FaPenToSquare, FaPeopleGroup, FaTrashCan, FaUpload } from "react-icons/fa6";
+import {
+	FaChartColumn,
+	FaFileCircleCheck,
+	FaFileCirclePlus,
+	FaFolderOpen,
+	FaPenToSquare,
+	FaPeopleGroup,
+	FaTrashCan,
+	FaUpload,
+} from "react-icons/fa6";
 import FeatureCard from "../shared/FeatureCard";
+import { motion } from "motion/react";
 
 const Features = () => {
 	const features = [
@@ -30,12 +40,14 @@ const Features = () => {
 		{
 			Icon: FaUpload,
 			title: "Submit Your Solution",
-			description: "Submit answers and connect them to their respective assignments.",
+			description:
+				"Submit answers and connect them to their respective assignments.",
 		},
 		{
 			Icon: FaChartColumn,
 			title: "Track Pending Assignments",
-			description: "Stay ahead by tracking which assignments are still pending or due.",
+			description:
+				"Stay ahead by tracking which assignments are still pending or due.",
 		},
 		{
 			Icon: FaPeopleGroup,
@@ -51,11 +63,27 @@ const Features = () => {
 		},
 	];
 	return (
-		<section className="max-w-8xl mx-auto mt-24 space-y-10">
+		<motion.section
+			className="max-w-8xl mx-auto mt-24 space-y-10"
+			initial={{
+				scale: 0.4,
+				opacity: 0,
+			}}
+			whileInView={{
+				scale: 1,
+				opacity: 1,
+			}}
+			transition={{
+				duration: 1,
+				type: "spring",
+			}}
+		>
 			{/* Section Heading */}
 			<h2 className="text-4xl font-bold text-center">
 				Smart{" "}
-				<span className="text-primary-dark dark:text-primary-light">Features</span>
+				<span className="text-primary-dark dark:text-primary-light">
+					Features
+				</span>
 			</h2>
 			{/* Features Grid */}
 			<div
@@ -66,7 +94,7 @@ const Features = () => {
 					<FeatureCard key={feature.title}>{feature}</FeatureCard>
 				))}
 			</div>
-		</section>
+		</motion.section>
 	);
 };
 
