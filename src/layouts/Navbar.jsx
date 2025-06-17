@@ -3,8 +3,10 @@ import Logo from "../assets/logo.png";
 import ToggleTheme from "../components/shared/ToggleTheme";
 import { FaLayerGroup } from "react-icons/fa6";
 import { useState } from "react";
+import useAuthContext from "../hooks/useAuthContext";
 
 const Navbar = () => {
+	const { user } = useAuthContext();
 	const [showMenu, setShowMenu] = useState(false);
 	return (
 		<nav
@@ -59,20 +61,37 @@ const Navbar = () => {
 						>
 							Assignments
 						</NavLink>
+						{user ? (
+							<NavLink
+								to="/submissions/pending"
+								className="px-4 py-1 rounded-md hover:bg-primary/90 hover:text-light transition-colors duration-100"
+							>
+								Pending Submissions
+							</NavLink>
+						) : null}
 						<NavLink
 							to="/blogs"
 							className="px-4 py-1 rounded-md hover:bg-primary/90 hover:text-light transition-colors duration-100"
 						>
 							Blogs
 						</NavLink>
-						<NavLink to="/signin">
+						{user ? (
 							<button
 								type="button"
-								className="ml-4 mt-2 px-3 py-1 bg-primary-light text-light rounded-lg hover:bg-primary cursor-pointer"
+								className="w-fit mt-4 ml-4 px-4 py-1.5 bg-primary-light text-light rounded-lg hover:bg-primary cursor-pointer"
 							>
-								Sign In
+								Logout
 							</button>
-						</NavLink>
+						) : (
+							<NavLink to="/signin">
+								<button
+									type="button"
+									className="w-fit mt-4 ml-4 px-4 py-1.5 bg-primary-light text-light rounded-lg hover:bg-primary cursor-pointer"
+								>
+									Sign In
+								</button>
+							</NavLink>
+						)}
 					</div>
 				</div>
 				{/* Links */}
@@ -92,9 +111,17 @@ const Navbar = () => {
 					>
 						Assignments
 					</NavLink>
+					{user ? (
+						<NavLink
+							to="/submissions/pending"
+							className="px-4 py-2 rounded-full hover:bg-primary/90 hover:text-light transition-colors duration-100"
+						>
+							Pending Submissions
+						</NavLink>
+					) : null}
 					<NavLink
 						to="/blogs"
-						className="px-4 py-2 rounded-full hover:bg-primary hover:text-light transition-colors duration-100"
+						className="px-4 py-1 rounded-md hover:bg-primary/90 hover:text-light transition-colors duration-100"
 					>
 						Blogs
 					</NavLink>
@@ -104,17 +131,35 @@ const Navbar = () => {
 					id="nav-buttons"
 					className="flex items-center gap-x-2 text-lg font-semibold"
 				>
-					<NavLink
-						to="/signin"
-						className="max-lg:hidden"
-					>
-						<button
-							type="button"
-							className="px-4 py-2.5 bg-primary-light text-light rounded-lg hover:bg-primary cursor-pointer"
-						>
-							Sign In
-						</button>
-					</NavLink>
+					{user ? (
+						<>
+							<div className="group relative">
+								<img
+									src={user?.photoURL}
+									alt="User Photo"
+									className="size-12 object-cover object-center border-2 border-primary rounded-full cursor-pointer"
+								/>
+								<span className="bg-blue-700/20 px-2 py-1 border border-blue-700/60 text-[1rem] font-medium rounded-md absolute top-14 -left-5 hidden opacity-0 group-hover:inline-block group-hover:opacity-100">
+									{user?.fullName}
+								</span>
+							</div>
+							<button
+								type="button"
+								className="w-fit px-4 py-2.5 bg-primary-light text-light rounded-lg hover:bg-primary cursor-pointer"
+							>
+								Logout
+							</button>
+						</>
+					) : (
+						<NavLink to="/signin">
+							<button
+								type="button"
+								className="w-fit mt-4 ml-4 px-4 py-2.5 bg-primary-light text-light rounded-lg hover:bg-primary cursor-pointer"
+							>
+								Sign In
+							</button>
+						</NavLink>
+					)}
 					<ToggleTheme buttonClasses="ml-4" />
 				</div>
 			</div>

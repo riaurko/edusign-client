@@ -8,6 +8,7 @@ import ViewAssignments from "../pages/ViewAssignments";
 import AssignmentDetails from "../pages/AssignmentDetails";
 import UpdateAssignment from "../pages/UpdateAssignment";
 import MySubmissions from "../pages/MySubmissions";
+import PendingSubmissions from "../pages/PendingSubmissions";
 
 const Router = createBrowserRouter([
 	{
@@ -45,6 +46,10 @@ const Router = createBrowserRouter([
 			{
 				path: "/submissions/mine",
 				Component: MySubmissions,
+			},
+			{
+				path: "/submissions/pending",
+				Component: PendingSubmissions,
 			},
 		],
 	},
