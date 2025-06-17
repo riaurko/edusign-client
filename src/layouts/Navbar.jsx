@@ -1,13 +1,26 @@
-import { NavLink } from "react-router";
+import { NavLink, useNavigate } from "react-router";
 import Logo from "../assets/logo.png";
 import ToggleTheme from "../components/shared/ToggleTheme";
 import { FaLayerGroup } from "react-icons/fa6";
 import { useState } from "react";
 import useAuthContext from "../hooks/useAuthContext";
+import toast from "react-hot-toast";
 
 const Navbar = () => {
-	const { user } = useAuthContext();
+	const { user, signOutUser } = useAuthContext();
 	const [showMenu, setShowMenu] = useState(false);
+	const [showProfileDropdown, setShowProfileDropdown] = useState(false);
+	const navigate = useNavigate();
+	const handleLogout = () => {
+		signOutUser()
+			.then((userCredentials) => {
+				toast.success("Logged out successfully!");
+				navigate("/signin");
+			})
+			.catch((error) => {
+				toast.error(error.message);
+			});
+	};
 	return (
 		<nav
 			id="navbar"
@@ -79,6 +92,7 @@ const Navbar = () => {
 							<button
 								type="button"
 								className="w-fit mt-4 ml-4 px-4 py-1.5 bg-primary-light text-light rounded-lg hover:bg-primary cursor-pointer"
+								onClick={handleLogout}
 							>
 								Logout
 							</button>
@@ -138,17 +152,43 @@ const Navbar = () => {
 									src={user?.photoURL}
 									alt="User Photo"
 									className="size-12 object-cover object-center border-2 border-primary rounded-full cursor-pointer"
+									onClick={() =>
+										setShowProfileDropdown(
+											!showProfileDropdown
+										)
+									}
 								/>
 								<span className="bg-blue-700/20 px-2 py-1 border border-blue-700/60 text-[1rem] font-medium rounded-md absolute top-14 -left-5 hidden opacity-0 group-hover:inline-block group-hover:opacity-100">
 									{user?.fullName}
 								</span>
+								<div
+									className={`w-max bg-primary-background-light/95 border border-blue-300 dark:bg-[#20202a] dark:border-blue-700 absolute top-14 -left-4 ${
+										showProfileDropdown
+											? "flex flex-col"
+											: "hidden"
+									} font-medium rounded-2xl py-2`}
+								>
+									<NavLink
+										to="/assignments/create"
+										className="px-4 py-1 rounded-md hover:bg-primary/90 hover:text-light transition-colors duration-100"
+									>
+										Create Assignment
+									</NavLink>
+									<NavLink
+										to="/submissions/mine"
+										className="px-4 py-1 rounded-md hover:bg-primary/90 hover:text-light transition-colors duration-100"
+									>
+										My Submissions
+									</NavLink>
+									<button
+										type="button"
+										className="w-fit mt-2 ml-4 px-4 py-2 bg-primary-light text-light rounded-lg hover:bg-primary cursor-pointer"
+										onClick={handleLogout}
+									>
+										Logout
+									</button>
+								</div>
 							</div>
-							<button
-								type="button"
-								className="w-fit px-4 py-2.5 bg-primary-light text-light rounded-lg hover:bg-primary cursor-pointer"
-							>
-								Logout
-							</button>
 						</>
 					) : (
 						<NavLink to="/signin">

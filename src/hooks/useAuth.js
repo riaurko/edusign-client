@@ -4,6 +4,7 @@ import {
 	onAuthStateChanged,
 	signInWithEmailAndPassword,
 	signInWithPopup,
+	signOut,
 	updateProfile,
 } from "firebase/auth";
 import { auth } from "../../config/firebase.config";
@@ -20,6 +21,9 @@ const useAuth = () => {
 	const signInUserWithGoogle = () => {
 		const provider = new GoogleAuthProvider();
 		return signInWithPopup(auth, provider);
+	};
+	const signOutUser = () => {
+		return signOut(auth);
 	};
 	const updateUserProfile = (displayName, photoURL) => {
 		const newProfile = { displayName, photoURL };
@@ -46,6 +50,7 @@ const useAuth = () => {
 		signUpUser,
 		signInUser,
 		signInUserWithGoogle,
+		signOutUser,
 		updateUserProfile,
 		user,
 	};

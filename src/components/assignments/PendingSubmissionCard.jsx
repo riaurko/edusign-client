@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { FaStar } from "react-icons/fa6";
+import { FaStar, FaUserGraduate } from "react-icons/fa6";
 import api from "../../services/apiClient";
 import toast from "react-hot-toast";
+import { Link } from "react-router";
 
 const PendingSubmissionCard = ({ children: submission }) => {
 	const [assignment, setAssignment] = useState({});
@@ -42,10 +43,27 @@ const PendingSubmissionCard = ({ children: submission }) => {
 					{total_marks}
 				</p>
 				{/* Examinee */}
+				<p className="text-lg rounded-lg flex items-center gap-x-2">
+					<FaUserGraduate
+						size={18}
+						className="fill-primary-background-dark dark:fill-primary-background-light"
+					/>
+					<span className="font-semibold">Examinee:</span>
+					{user.first_name + " " + user.last_name}
+				</p>
+				{/* Actions */}
 				<div className="text-end">
-					<button className="px-4 py-2 text-xl text-light font-medium bg-primary hover:bg-primary-dark rounded-lg cursor-pointer">
-						Give Marks
-					</button>
+					<Link
+						to={`/submissions/give-marks/${_id}`}
+						target="_blank"
+					>
+						<button
+							type="button"
+							className="px-4 py-2 bg-primary-light text-light rounded-lg hover:bg-primary cursor-pointer"
+						>
+							Give Marks
+						</button>
+					</Link>
 				</div>
 			</div>
 		</div>
