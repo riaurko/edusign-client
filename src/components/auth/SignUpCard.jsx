@@ -1,10 +1,12 @@
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import useAuthContext from "../../hooks/useAuthContext";
 import toast from "react-hot-toast";
 import GoogleSignIn from "./GoogleSignIn";
+import api from "../../services/apiClient";
 
 const SignUpCard = () => {
-	const { signUpUser } = useAuthContext();
+	const { signUpUser, updateUserProfile } = useAuthContext();
+	const navigate = useNavigate();
 	// Handle SignUp operation
 	const handleSignUp = (event) => {
 		// Prevent website from reloading
@@ -28,11 +30,38 @@ const SignUpCard = () => {
 			signUpUser(data.email, data.password)
 				// Upon success
 				.then((userCredentials) => {
-				toast.success("Created your account successfully!");
+					// Update user profile
+					updateUserProfile(
+						data.firstName + " " + data.lastName,
+						data.photoURL
+					)
+						// Upon success
+						.then(() => {
+							// Save user to database
+							const formattedData = {
+								first_name: data.firstName,
+								last_name: data.lastName,
+								photo_url: data.photoURL,
+								email: data.email,
+								password: data.password,
+							};
+							api.post("/users", formattedData)
+								// Upon success
+								.then((res) => {
+									toast.success(
+										"Created your account successfully!"
+									);
+									navigate("/");
+								})
+								// Upon error
+								.catch((error) => toast.error(error.message));
+						})
+						// Upon error
+						.catch((error) => toast.error(error.message));
 				})
 				// Upon error
 				.catch((error) => {
-				toast.error(`${error.message}`);
+					toast.error(`${error.message}`);
 				});
 		}
 	};

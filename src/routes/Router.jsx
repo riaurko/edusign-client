@@ -7,6 +7,7 @@ import CreateAssignment from "../pages/CreateAssignment";
 import ViewAssignments from "../pages/ViewAssignments";
 import AssignmentDetails from "../pages/AssignmentDetails";
 import UpdateAssignment from "../pages/UpdateAssignment";
+import MySubmissions from "../pages/MySubmissions";
 
 const Router = createBrowserRouter([
 	{
@@ -40,6 +41,10 @@ const Router = createBrowserRouter([
 			{
 				path: "/assignments/update/:id",
 				Component: UpdateAssignment,
+			},
+			{
+				path: "/submissions/mine",
+				Component: MySubmissions,
 			},
 		],
 	},

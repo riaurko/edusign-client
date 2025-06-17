@@ -1,10 +1,11 @@
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import useAuthContext from "../../hooks/useAuthContext";
 import toast from "react-hot-toast";
 import GoogleSignIn from "./GoogleSignIn";
 
 const SignInCard = () => {
 	const { signInUser } = useAuthContext();
+	const navigate = useNavigate();
 	// Handle SignIn operation
 	const handleSignIn = (event) => {
 		// Prevent website from reloading
@@ -15,14 +16,15 @@ const SignInCard = () => {
 		const data = Object.fromEntries(formData.entries());
 		// Sign in the user
 		signInUser(data.email, data.password)
-		// Upon success
-		.then((userCredentials) => {
-			toast.success("Signed in to your account successfully!");
-		})
-		// Upon error
-		.catch((error) => {
-			toast.error(error.message);
-		});
+			// Upon success
+			.then((userCredentials) => {
+				toast.success("Signed in to your account successfully!");
+				navigate("/");
+			})
+			// Upon error
+			.catch((error) => {
+				toast.error(error.message);
+			});
 	};
 	return (
 		<div className="max-w-xl mx-auto p-8 bg-primary-background-light dark:bg-[#20202a] rounded-4xl shadow-lg shadow-dark/10 hover:shadow-dark/15 transition-shadow duration-100">
