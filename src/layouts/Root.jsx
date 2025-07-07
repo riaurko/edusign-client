@@ -7,10 +7,12 @@ import { Toaster } from "react-hot-toast";
 const Root = () => {
 	return (
 		<Fragment>
-			<Toaster toastOptions={{
-				position: "top-left",
-				duration: 3000,
-			}} />
+			<Toaster
+				toastOptions={{
+					position: "top-left",
+					duration: 3000,
+				}}
+			/>
 			<Navbar />
 			<Outlet />
 			<Footer />

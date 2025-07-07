@@ -50,7 +50,7 @@ const Collaborators = () => {
 			id="collaborators"
 			className="md:max-w-2xl lg:max-w-5xl 2xl:max-w-7xl mx-auto mt-16 grid lg:grid-cols-2 place-items-center gap-x-8 gap-y-10"
 			initial={{
-				scale: 0,
+				scale: 0.4,
 				opacity: 0,
 			}}
 			whileInView={{
@@ -63,15 +63,10 @@ const Collaborators = () => {
 			}}
 		>
 			{/* Section Heading */}
-			<h3 className="text-3xl text-center lg:text-start font-bold">
+			<h3 className="text-3xl font-bold text-center lg:text-start">
 				We{" "}
-				<span className="text-primary-dark dark:text-primary-light">
-					Collaborate
-				</span>{" "}
-				with{" "}
-				<span className="text-primary-dark dark:text-primary-light">
-					10+
-				</span>{" "}
+				<span className="text-primary-dark dark:text-primary-light">Collaborate</span>{" "}
+				with <span className="text-primary-dark dark:text-primary-light">10+</span>{" "}
 				Leading Institutions and Companies
 			</h3>
 			<div className="grid grid-cols-3 place-items-center gap-x-4 gap-y-8">
@@ -82,11 +77,7 @@ const Collaborators = () => {
 						target="_blank"
 					>
 						<img
-							src={
-								currentTheme === "light"
-									? logo.light
-									: logo.dark
-							}
+							src={currentTheme === "light" ? logo.light : logo.dark}
 							alt={logo.alt}
 							className="h-6 cursor-pointer hover:scale-110 duration-200"
 						/>

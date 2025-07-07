@@ -6,7 +6,11 @@ import SignInPage from "../pages/SignInPage";
 import CreateAssignment from "../pages/CreateAssignment";
 import ViewAssignments from "../pages/ViewAssignments";
 import AssignmentDetails from "../pages/AssignmentDetails";
+import SignUpSuccess from "../pages/SignUpSuccess";
+import SignInSuccess from "../pages/SignInSuccess";
+import CreateAssignmentSuccess from "../pages/CreateAssignmentSuccess";
 import UpdateAssignment from "../pages/UpdateAssignment";
+import TakeAssignment from "../pages/TakeAssignment";
 import MySubmissions from "../pages/MySubmissions";
 import PendingSubmissions from "../pages/PendingSubmissions";
 import GiveMarks from "../pages/GiveMarks";
@@ -20,6 +24,7 @@ const Router = createBrowserRouter([
 				index: true,
 				Component: Home,
 			},
+			// Auth routes
 			{
 				path: "/signup",
 				Component: SignUpPage,
@@ -28,22 +33,28 @@ const Router = createBrowserRouter([
 				path: "/signin",
 				Component: SignInPage,
 			},
+			// Assignment routes
 			{
 				path: "/assignments",
 				Component: ViewAssignments,
-			},
-			{
-				path: "/assignments/details/:id",
-				Component: AssignmentDetails,
 			},
 			{
 				path: "/assignments/create",
 				Component: CreateAssignment,
 			},
 			{
+				path: "/assignments/details/:id",
+				Component: AssignmentDetails,
+			},
+			{
 				path: "/assignments/update/:id",
 				Component: UpdateAssignment,
 			},
+			{
+				path: "/assignments/submit/:id",
+				Component: TakeAssignment,
+			},
+			// Submission routes
 			{
 				path: "/submissions/mine",
 				Component: MySubmissions,
@@ -55,6 +66,19 @@ const Router = createBrowserRouter([
 			{
 				path: "/submissions/give-marks/:id",
 				Component: GiveMarks,
+			},
+			// Success routes
+			{
+				path: "/success/account-create",
+				Component: SignUpSuccess,
+			},
+			{
+				path: "/success/authenticate",
+				Component: SignInSuccess,
+			},
+			{
+				path: "/success/assignment-create",
+				Component: CreateAssignmentSuccess,
 			},
 		],
 	},

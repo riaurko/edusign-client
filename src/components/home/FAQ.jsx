@@ -27,7 +27,7 @@ const FAQ = () => {
 	return (
 		<motion.section
 			id="faq"
-			className="md:max-w-2xl lg:max-w-5xl 2xl:max-w-8xl mx-auto mt-36 space-y-12"
+			className="md:max-w-2xl lg:max-w-5xl 2xl:max-w-8xl mx-auto mt-40 space-y-12"
 			initial={{
 				scale: 0.4,
 				opacity: 0,
@@ -44,9 +44,7 @@ const FAQ = () => {
 			{/* Section Heading */}
 			<h2 className="text-4xl font-bold text-center">
 				Frequently Asked{" "}
-				<span className="text-primary-dark dark:text-primary-light">
-					Questions
-				</span>
+				<span className="text-primary-dark dark:text-primary-light">Questions</span>
 			</h2>
 			{/* FAQs List */}
 			<div

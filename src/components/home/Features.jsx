@@ -15,15 +15,15 @@ const Features = () => {
 	const features = [
 		{
 			Icon: FaFileCirclePlus,
-			title: "Create Assignments Effortlessly",
+			title: "Create Assignments Easily",
 			description:
 				"Publish assignments quickly using a simple and friendly creation form.",
 		},
 		{
 			Icon: FaFolderOpen,
-			title: "Browse & View Assignments",
+			title: "Browse & Filter Assignments",
 			description:
-				"View all active assignments with title, instructions, dates, and other details.",
+				"View all active assignments with instructions, dates, and other details.",
 		},
 		{
 			Icon: FaPenToSquare,
@@ -40,14 +40,12 @@ const Features = () => {
 		{
 			Icon: FaUpload,
 			title: "Submit Your Solution",
-			description:
-				"Submit answers and connect them to their respective assignments.",
+			description: "Submit answers and connect them to their respective assignments.",
 		},
 		{
 			Icon: FaChartColumn,
 			title: "Track Pending Assignments",
-			description:
-				"Stay ahead by tracking which assignments are still pending or due.",
+			description: "Stay ahead by tracking which assignments are still pending or due.",
 		},
 		{
 			Icon: FaPeopleGroup,
@@ -64,7 +62,7 @@ const Features = () => {
 	];
 	return (
 		<motion.section
-			className="md:max-w-2xl lg:max-w-5xl 2xl:max-w-8xl mx-auto mt-36 space-y-10"
+			className="md:max-w-2xl lg:max-w-5xl 2xl:max-w-8xl mx-auto mt-40 space-y-10"
 			initial={{
 				scale: 0.4,
 				opacity: 0,
@@ -81,14 +79,12 @@ const Features = () => {
 			{/* Section Heading */}
 			<h2 className="text-4xl font-bold text-center">
 				Smart{" "}
-				<span className="text-primary-dark dark:text-primary-light">
-					Features
-				</span>
+				<span className="text-primary-dark dark:text-primary-light">Features</span>
 			</h2>
 			{/* Features Grid */}
 			<div
 				role="grid"
-				className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6"
+				className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4"
 			>
 				{features.map((feature) => (
 					<FeatureCard key={feature.title}>{feature}</FeatureCard>

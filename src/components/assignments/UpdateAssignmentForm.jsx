@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { FaCalendar } from "react-icons/fa6";
-import { useNavigate } from "react-router";
 import api from "../../services/apiClient";
 import toast from "react-hot-toast";
+import { useNavigate } from "react-router";
+import Button from "../shared/Button";
 
 const UpdateAssignmentForm = ({ data: assignment }) => {
 	// Destructure assignment entries
@@ -16,6 +17,7 @@ const UpdateAssignmentForm = ({ data: assignment }) => {
 		total_marks,
 		difficulty,
 		due_date,
+		posted_date,
 	} = assignment;
 	// Initial Date for custom Date-picker
 	const [initialDate, setInitialDate] = useState(new Date());
@@ -34,13 +36,13 @@ const UpdateAssignmentForm = ({ data: assignment }) => {
 		const data = Object.fromEntries(formData.entries());
 		// Process data
 		data.total_marks = Number(data.total_marks);
-		console.log(data);
+		data.posted_date = posted_date;
 		// Update data in server/database
 		api.put(`/assignments/${_id}`, data)
 			.then((res) => {
-				const isUpserted = res.data.matchedCount;
-				// Successful upsertion confirmation
-				if (isUpserted) {
+				const isUpdated = res.data.modifiedCount;
+				// Successful update confirmation
+				if (isUpdated) {
 					toast.success("Assignment updated successfully!");
 					navigate(`/assignments/details/${_id}`);
 				} else {
@@ -71,7 +73,7 @@ const UpdateAssignmentForm = ({ data: assignment }) => {
 						name="title"
 						className="bg-blue-50 dark:bg-[#19191f] px-2 py-1 border border-blue-300 dark:border-blue-800 focus:outline-none focus:border-primary-light dark:focus:border-primary-dark rounded-lg placeholder:text-neutral-400"
 						defaultValue={title}
-						placeholder="Math Algebra Test"
+						placeholder="Math Algebra Exam"
 						required
 					/>
 				</label>
@@ -87,11 +89,42 @@ const UpdateAssignmentForm = ({ data: assignment }) => {
 						minLength={25}
 						maxLength={400}
 						name="description"
-						className="resize-none bg-blue-50 dark:bg-[#19191f] px-2 py-1 border border-blue-300 dark:border-blue-800 focus:outline-none focus:border-primary-light dark:focus:border-primary-dark rounded-xl placeholder:text-neutral-400"
+						className="resize-none bg-blue-50 dark:bg-[#19191f] p-2 border border-blue-300 dark:border-blue-800 focus:outline-none focus:border-primary-light dark:focus:border-primary-dark rounded-xl placeholder:text-neutral-400"
 						defaultValue={description}
-						placeholder="A test assignment details paragraph. This assignment is about a large part of Maths. Describe what is Algebra and why do we need it in our regular life?"
+						placeholder="A test assignment details. This assignment is about a large part of Mathematics. Explain what is Algebra and why do we need it in our regular life?"
 						required
 					/>
+				</label>
+				<label className="flex flex-col gap-y-2 text-lg">
+					<div className="flex flex-col">
+						<span className="font-medium text-lg">Subject</span>
+						<small className="text-sm text-neutral-500 font-medium dark:text-neutral-300">
+							Subject/Topic of the Assignment
+						</small>
+					</div>
+					<select
+						name="subject"
+						className="w-48 bg-blue-50 dark:bg-[#19191f] px-2 py-1 border border-blue-300 dark:border-blue-800 focus:outline-none focus:border-primary-light dark:focus:border-primary-dark rounded-lg"
+						required
+					>
+						<option value="Technology">Technology</option>
+						<option value="Religion">Religion</option>
+						<option value="Reading & Writing">Reading & Writing</option>
+						<option value="Mechanic">Mechanic</option>
+						<option value="Mathematics">Mathematics</option>
+						<option value="English">English</option>
+						<option value="Languages">Languages</option>
+						<option value="Psychology">Psychology</option>
+						<option value="Economics">Economics</option>
+						<option value="Astronomic">Astronomic</option>
+						<option value="Physics">Physics</option>
+						<option value="Chemistry">Chemistry</option>
+						<option value="Science">Science</option>
+						<option value="Management">Management</option>
+						<option value="Health & Wealth">Health & Wealth</option>
+						<option value="Daily Accessories">Daily Accessories</option>
+						<option value="Other">Other</option>
+					</select>
 				</label>
 				<label className="flex flex-col gap-y-2 text-lg">
 					<div className="flex flex-col">
@@ -103,9 +136,9 @@ const UpdateAssignmentForm = ({ data: assignment }) => {
 					<input
 						type="url"
 						name="thumbnail"
-						defaultValue={thumbnail}
 						className="bg-blue-50 dark:bg-[#19191f] px-2 py-1 border border-blue-300 dark:border-blue-800 focus:outline-none focus:border-primary-light dark:focus:border-primary-dark rounded-lg placeholder:text-neutral-400"
-						placeholder="https://imgur.com/gallery/id"
+						defaultValue={thumbnail}
+						placeholder="https://imgur.com/gallery/new_id"
 						required
 					/>
 				</label>
@@ -124,7 +157,7 @@ const UpdateAssignmentForm = ({ data: assignment }) => {
 						step={5}
 						className="w-48 bg-blue-50 dark:bg-[#19191f] px-2 py-1 border border-blue-300 dark:border-blue-800 focus:outline-none focus:border-primary-light dark:focus:border-primary-dark rounded-lg placeholder:text-neutral-400"
 						defaultValue={total_marks}
-						placeholder="100"
+						placeholder="90"
 						required
 					/>
 				</label>
@@ -156,7 +189,7 @@ const UpdateAssignmentForm = ({ data: assignment }) => {
 					<DatePicker
 						showIcon
 						icon={
-							<FaCalendar className="fill-blue-900 top-0.5 -left-1" />
+							<FaCalendar className="fill-blue-900 dark:fill-blue-200 top-0.5 -left-1" />
 						}
 						selected={initialDate}
 						name="due_date"
@@ -165,12 +198,12 @@ const UpdateAssignmentForm = ({ data: assignment }) => {
 					/>
 				</label>
 				<div className="max-w-3/4 mx-auto mt-6">
-					<button
-						type="submit"
-						className="w-full py-2 text-xl text-light font-medium bg-primary hover:bg-primary-dark rounded-lg cursor-pointer"
+					<Button
+						buttonType="submit"
+						fullWidth
 					>
 						Update
-					</button>
+					</Button>
 				</div>
 			</form>
 		</div>

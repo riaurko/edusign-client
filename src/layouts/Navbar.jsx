@@ -1,21 +1,28 @@
 import { NavLink, useNavigate } from "react-router";
 import Logo from "../assets/logo.png";
 import ToggleTheme from "../components/shared/ToggleTheme";
+import Button from "../components/shared/Button";
+import useAuthContext from "../hooks/useAuthContext";
+import DefaultUserPhoto from "../assets/default-user-photo.png";
 import { FaLayerGroup } from "react-icons/fa6";
 import { useState } from "react";
-import useAuthContext from "../hooks/useAuthContext";
 import toast from "react-hot-toast";
+import api from "../services/apiClient";
 
 const Navbar = () => {
-	const { user, signOutUser } = useAuthContext();
+	const { user, loading, signOutUser } = useAuthContext();
 	const [showMenu, setShowMenu] = useState(false);
 	const [showProfileDropdown, setShowProfileDropdown] = useState(false);
 	const navigate = useNavigate();
 	const handleLogout = () => {
 		signOutUser()
 			.then((userCredentials) => {
-				toast.success("Logged out successfully!");
-				navigate("/signin");
+				api.post("/users/logout")
+					.then((res) => {
+						toast.success("Logged out successfully!");
+						navigate("/signin");
+					})
+					.catch((error) => console.log(error));
 			})
 			.catch((error) => {
 				toast.error(error.message);
@@ -89,21 +96,17 @@ const Navbar = () => {
 							Blogs
 						</NavLink>
 						{user ? (
-							<button
-								type="button"
-								className="w-fit mt-4 ml-4 px-4 py-1.5 bg-primary-light text-light rounded-lg hover:bg-primary cursor-pointer"
+							<Button
+								customClasses="w-fit mt-4 ml-4 !py-1"
 								onClick={handleLogout}
 							>
 								Logout
-							</button>
+							</Button>
 						) : (
 							<NavLink to="/signin">
-								<button
-									type="button"
-									className="w-fit mt-4 ml-4 px-4 py-1.5 bg-primary-light text-light rounded-lg hover:bg-primary cursor-pointer"
-								>
+								<Button customClasses="w-fit mt-4 ml-4 !py-1">
 									Sign In
-								</button>
+								</Button>
 							</NavLink>
 						)}
 					</div>
@@ -111,7 +114,7 @@ const Navbar = () => {
 				{/* Links */}
 				<div
 					id="nav-links"
-					className="hidden lg:flex items-center gap-x-6 rounded-full px-6 py-2 font-medium bg-primary-background-light dark:bg-primary-background-dark"
+					className="hidden lg:flex items-center gap-x-2 rounded-full p-2 font-medium bg-primary-background-light dark:bg-primary-background-dark"
 				>
 					<NavLink
 						to="/"
@@ -128,14 +131,14 @@ const Navbar = () => {
 					{user ? (
 						<NavLink
 							to="/submissions/pending"
-							className="px-4 py-2 rounded-full hover:bg-primary/90 hover:text-light transition-colors duration-100"
+							className="px-4 py-2 rounded-full hover:bg-primary hover:text-light transition-colors duration-100"
 						>
 							Pending Submissions
 						</NavLink>
 					) : null}
 					<NavLink
 						to="/blogs"
-						className="px-4 py-1 rounded-md hover:bg-primary/90 hover:text-light transition-colors duration-100"
+						className="px-4 py-2 rounded-full hover:bg-primary hover:text-light transition-colors duration-100"
 					>
 						Blogs
 					</NavLink>
@@ -143,13 +146,17 @@ const Navbar = () => {
 				{/* Buttons */}
 				<div
 					id="nav-buttons"
-					className="flex items-center gap-x-2 text-lg font-semibold"
+					className="flex items-center gap-x-2 text-lg font-semibold relative"
 				>
-					{user ? (
+					{loading || user ? (
 						<>
-							<div className="group relative">
+							<div className="group">
 								<img
-									src={user?.photoURL}
+									src={
+										loading
+											? DefaultUserPhoto
+											: user.photoURL
+									}
 									alt="User Photo"
 									className="size-12 object-cover object-center border-2 border-primary rounded-full cursor-pointer"
 									onClick={() =>
@@ -157,6 +164,7 @@ const Navbar = () => {
 											!showProfileDropdown
 										)
 									}
+									referrerPolicy="no-referrer"
 								/>
 								<span className="bg-blue-700/20 px-2 py-1 border border-blue-700/60 text-[1rem] font-medium rounded-md absolute top-14 -left-5 hidden opacity-0 group-hover:inline-block group-hover:opacity-100">
 									{user?.fullName}
@@ -180,27 +188,24 @@ const Navbar = () => {
 									>
 										My Submissions
 									</NavLink>
-									<button
-										type="button"
-										className="w-fit mt-2 ml-4 px-4 py-2 bg-primary-light text-light rounded-lg hover:bg-primary cursor-pointer"
-										onClick={handleLogout}
-									>
-										Logout
-									</button>
 								</div>
 							</div>
+							<Button
+								customClasses="max-lg:hidden"
+								onClick={handleLogout}
+							>
+								Logout
+							</Button>
 						</>
 					) : (
-						<NavLink to="/signin">
-							<button
-								type="button"
-								className="w-fit mt-4 ml-4 px-4 py-2.5 bg-primary-light text-light rounded-lg hover:bg-primary cursor-pointer"
-							>
-								Sign In
-							</button>
+						<NavLink
+							to="/signin"
+							className="max-lg:hidden"
+						>
+							<Button>Sign In</Button>
 						</NavLink>
 					)}
-					<ToggleTheme buttonClasses="ml-4" />
+					<ToggleTheme buttonClasses="ml-2" />
 				</div>
 			</div>
 		</nav>

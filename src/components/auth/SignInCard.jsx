@@ -2,6 +2,7 @@ import { Link, useNavigate } from "react-router";
 import useAuthContext from "../../hooks/useAuthContext";
 import toast from "react-hot-toast";
 import GoogleSignIn from "./GoogleSignIn";
+import Button from "../shared/Button";
 
 const SignInCard = () => {
 	const { signInUser } = useAuthContext();
@@ -18,8 +19,8 @@ const SignInCard = () => {
 		signInUser(data.email, data.password)
 			// Upon success
 			.then((userCredentials) => {
-				toast.success("Signed in to your account successfully!");
-				navigate("/");
+				toast.success("Logged in to your account successfully!");
+				navigate("/success/authenticate");
 			})
 			// Upon error
 			.catch((error) => {
@@ -53,16 +54,15 @@ const SignInCard = () => {
 						name="password"
 						className="bg-blue-50 dark:bg-[#19191f] p-2 border border-blue-300 dark:border-blue-800 focus:outline-none focus:border-primary-light dark:focus:border-primary-dark rounded-lg placeholder:text-neutral-400"
 						placeholder="********"
-						required
 					/>
 				</label>
 				<div className="text-center mt-6">
-					<button
-						type="submit"
-						className="w-full py-3 text-xl text-light font-medium bg-primary hover:bg-primary-dark rounded-xl cursor-pointer"
+					<Button
+						buttonType="submit"
+						customClasses="w-full text-xl"
 					>
 						Sign In
-					</button>
+					</Button>
 				</div>
 			</form>
 			<div className="relative my-8 max-w-5/6 mx-auto">

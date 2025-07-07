@@ -10,7 +10,7 @@ const UpdateAssignment = () => {
 	useEffect(() => {
 		api.get(`/assignments/${id}`)
 			.then((res) => setAssignment(res.data))
-			.catch((error) => toast.error(error.message));
+			.catch((error) => toast.error(error));
 	}, []);
 	return (
 		<main className="py-24">

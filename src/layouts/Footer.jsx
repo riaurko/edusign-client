@@ -1,15 +1,15 @@
 import {
 	FaFacebookF,
 	FaGithubAlt,
-	FaLinkedinIn,
 	FaLocationDot,
 	FaMessage,
+	FaPaperPlane,
 	FaPhone,
-	FaXTwitter,
 	FaYoutube,
 } from "react-icons/fa6";
 import Logo from "../assets/logo.png";
 import { Link } from "react-router";
+import Button from "../components/shared/Button";
 
 const Footer = () => {
 	return (
@@ -20,7 +20,7 @@ const Footer = () => {
 			{/* Footer Content */}
 			<div
 				id="footer-content"
-				className="max-w-8xl mx-auto py-24 flex justify-between"
+				className="md:max-w-2xl lg:max-w-6xl 2xl:max-w-8xl mx-auto py-24 flex flex-col lg:flex-row justify-between gap-y-6"
 			>
 				{/* Logo and Slogan */}
 				<div className="space-y-4">
@@ -35,9 +35,7 @@ const Footer = () => {
 						/>
 						<h4 className="text-2xl font-bold">EduSign</h4>
 					</div>
-					<p className="font-medium">
-						The Smarter Way to Solve and Learn Together
-					</p>
+					<p className="font-medium">The Smarter Way to Solve and Learn Together</p>
 				</div>
 				{/* Contact Info */}
 				<div className="space-y-2">
@@ -125,39 +123,36 @@ const Footer = () => {
 					</h5>
 					<div className="flex gap-x-2">
 						<a
-							href="https://linkedin.com/in/riaurko"
-							title="Follow - LinkedIn"
-							className="p-2 bg-blue-300 rounded-md hover:scale-110 transition-transform"
-						>
-							<FaLinkedinIn size={20} />
-						</a>
-						<a
 							href="https://github.com/riaurko"
 							title="Follow - GitHub"
-							className="p-2 bg-blue-300 rounded-md hover:scale-110 transition-transform"
 						>
-							<FaGithubAlt size={20} />
-						</a>
-						<a
-							href="https://x.com/riaurko"
-							title="Follow - X"
-							className="p-2 bg-blue-300 rounded-md hover:scale-110 transition-transform"
-						>
-							<FaXTwitter size={20} />
+							<Button customClasses="!px-3 aspect-square">
+								<FaGithubAlt size={20} />
+							</Button>
 						</a>
 						<a
 							href="https://youtube.com/@riaurko"
 							title="Subscribe - YouTube"
-							className="p-2 bg-blue-300 rounded-md hover:scale-110 transition-transform"
 						>
-							<FaYoutube size={20} />
+							<Button customClasses="!px-3 aspect-square">
+								<FaYoutube size={20} />
+							</Button>
 						</a>
 						<a
 							href="https://facebook.com/riaurko"
 							title="Follow - Facebook"
-							className="p-2 bg-blue-300 rounded-md hover:scale-110 transition-transform"
 						>
-							<FaFacebookF size={20} />
+							<Button customClasses="!px-3 aspect-square">
+								<FaFacebookF size={20} />
+							</Button>
+						</a>
+						<a
+							href="https://t.me/riaurko"
+							title="Message - Telegram"
+						>
+							<Button customClasses="!px-3 aspect-square">
+								<FaPaperPlane size={20} />
+							</Button>
 						</a>
 					</div>
 				</div>

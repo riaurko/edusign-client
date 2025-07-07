@@ -1,30 +1,55 @@
 import { FaGoogle } from "react-icons/fa6";
 import useAuthContext from "../../hooks/useAuthContext";
 import toast from "react-hot-toast";
+import Button from "../shared/Button";
+import { useNavigate } from "react-router";
+import api from "../../services/apiClient";
 
 const GoogleSignIn = () => {
 	const { signInUserWithGoogle } = useAuthContext();
+	const navigate = useNavigate();
 	const handleSignIn = () => {
 		signInUserWithGoogle()
 			.then((userCredentials) => {
-				toast.success("Successfully logged in to your account with Google!");
+				const data = userCredentials?.user;
+				const formattedData = {
+					first_name: data?.displayName?.split(" ")[0],
+					last_name: data?.displayName?.split(" ")[1],
+					photo_url: data?.photoURL,
+					email: data?.email,
+				};
+				api.post("/users/google", formattedData)
+					// Upon success
+					.then((res) => {
+						toast.success(
+							"Successfully logged in to your account with Google!"
+						);
+						navigate("/success/authenticate");
+					})
+					// Upon error
+					.catch((error) => {
+						if (error.status === 400) {
+							navigate("/success/authenticate");
+						} else {
+							console.error(error);
+						}
+					});
 			})
 			.catch((error) => {
-				toast.error(error.message);
+				console.error(error.message);
 			});
 	};
 	return (
-		<button
-			type="button"
-			className="w-3/4 mx-auto py-2 text-lg font-medium flex items-center justify-center gap-x-3 border border-[#bbbbbb] dark:border-neutral-600 rounded-full bg-primary-background-light dark:bg-[#19191f] hover:border-[#cccccc] dark:hover:border-neutral-700 hover:bg-primary/10 cursor-pointer"
+		<Button
 			onClick={handleSignIn}
+			customClasses="w-3/4 mx-auto flex items-center justify-center gap-x-3"
 		>
 			<FaGoogle
 				size={20}
-				className="fill-primary"
+				className="fill-light"
 			/>
 			Sign In with Google
-		</button>
+		</Button>
 	);
 };
 

@@ -1,7 +1,10 @@
 import { FaCalendarDay, FaCalendarPlus, FaSignal, FaStar, FaTrophy } from "react-icons/fa6";
+import Button from "../shared/Button";
+import { Link } from "react-router";
 
 const AssignmentDetailsInfo = ({ assignment }) => {
 	const {
+		_id,
 		thumbnail,
 		title,
 		subject,
@@ -13,31 +16,38 @@ const AssignmentDetailsInfo = ({ assignment }) => {
 	} = assignment;
 	const passing_marks = (total_marks / 10) * 8;
 	return (
-		<section className="max-w-8xl mx-auto space-y-12">
+		<section className="md:max-w-2xl lg:max-w-5xl 2xl:max-w-8xl mx-auto space-y-8 lg:space-y-12">
 			{/* Basic Info */}
-			<div className="grid grid-cols-8 gap-6 items-center">
+			<div className="grid grid-cols-1 lg:grid-cols-8 gap-x-6 gap-y-2 items-center">
 				{/* Thumbnail Image */}
-				<div className="col-span-3 rounded-l-3xl rounded-r-lg aspect-[2/1] overflow-hidden">
+				<div className="lg:col-span-3 rounded-l-3xl rounded-r-lg aspect-[2/1] overflow-hidden">
 					<img
 						src={thumbnail}
 						alt="Thumbnail Image"
-						className="object-cover object-center rounded-l-3xl rounded-r-lg w-full h-full hover:scale-105 transition-transform duration-300"
+						className="object-cover object-center rounded-l-3xl rounded-r-lg w-full h-80 lg:h-full hover:scale-105 transition-transform duration-300"
 					/>
 				</div>
-				<div className="col-span-5 space-y-6">
+				<div className="lg:col-span-5 space-y-3 lg:space-y-4 2xl:space-y-6">
 					{/* Title */}
-					<h2 className="text-4xl font-semibold">{title}</h2>
+					<h2 className="text-3xl 2xl:text-4xl font-semibold">{title}</h2>
 					{/* Subject */}
 					<p
 						title="Subject"
-						className="px-3 py-1 bg-neutral-200/80 w-fit rounded-md font-medium text-xl text-neutral-700"
+						className="px-3 py-1 bg-neutral-200/60 w-fit rounded-md font-medium text-lg text-neutral-800"
 					>
 						{subject}
 					</p>
+					{/* Actions */}
+					<Link
+						to={`/assignments/submit/${_id}`}
+						target="_blank"
+					>
+						<Button customClasses="text-[1rem]">Take Assignment</Button>
+					</Link>
 				</div>
 			</div>
 			{/* Key Info */}
-			<div className="max-w-5xl mx-auto p-8 flex flex-col items-center bg-neutral-100 border border-neutral-200 rounded-2xl text-xl">
+			<div className="max-w-4xl mx-auto p-8 flex flex-col items-center bg-neutral-100 border border-neutral-200 rounded-2xl text-xl">
 				<div className="grid grid-cols-2 gap-x-20 gap-y-4">
 					<p
 						className="flex items-center gap-x-2"
@@ -99,7 +109,7 @@ const AssignmentDetailsInfo = ({ assignment }) => {
 				</div>
 			</div>
 			{/* Description */}
-			<div className="max-w-7xl mx-auto p-8 bg-neutral-100 border border-neutral-200 rounded-3xl text-lg">
+			<div className="max-w-7xl mx-auto p-8 bg-neutral-100 border border-neutral-200 rounded-2xl text-lg">
 				<p className="font-semibold text-xl mb-1">Instructions:</p>
 				<p>{description}</p>
 			</div>
